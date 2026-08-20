@@ -1,4 +1,4 @@
-# godb
+# RecallDB
 
 A pure-Go, embedded, in-process OLAP query engine — built from scratch as a learning project.
 
@@ -6,7 +6,7 @@ The goal is something in the spirit of a tiny [DuckDB](https://duckdb.org/) or [
 
 ## Why this project?
 
-Existing analytical options in the Go ecosystem often require CGO (DuckDB bindings) or a networked server (ClickHouse). There is no mature embeddable pure-Go analytical engine today. **godb** is an excuse to learn how one might be built — and to learn Go at the same time.
+Existing analytical options in the Go ecosystem often require CGO (DuckDB bindings) or a networked server (ClickHouse). There is no mature embeddable pure-Go analytical engine today. **RecallDB** is an excuse to learn how one might be built — and to learn Go at the same time.
 
 ## Learning goals
 
@@ -29,7 +29,7 @@ See [Roadmap](#roadmap) below for what comes next.
 ## Project layout
 
 ```
-godb/
+recalldb/
 ├── engine/          # Go module (module path: engine)
 │   ├── table/       # Table schema, rows, insert
 │   └── query/       # Query plan and execution (WIP)
@@ -74,4 +74,4 @@ Built in order — each phase should be solid before moving on.
 
 ## License
 
-TBD — add a license before publishing if you plan to open-source this repo.
+[MIT](LICENSE) — the same license as DuckDB.

@@ -1,0 +1,37 @@
+---
+description: Phase order and scope discipline for the godb learning OLAP engine
+alwaysApply: true
+---
+
+# Phase discipline (godb)
+
+Pure-Go, embedded, in-process OLAP learning engine (tiny DuckDB-shaped). No CGO; core engine has no external dependencies. Correctness and clarity over performance.
+
+## Build order — do not skip
+
+| Phase | Focus |
+|-------|--------|
+| 0 | Minimal target: one in-memory table; SELECT, WHERE, GROUP BY, aggregates via Go structs/calls (no real SQL parser yet) |
+| 1 | Columnar storage: SoA columns, null bitmaps, CSV load; generics, `encoding/csv`, benches |
+| 2 | Volcano/iterator operators (`Scan`, `Filter`, `Project`, `Aggregate`); row-at-a-time then vectorized batches; `context.Context` |
+| 3 | Hand-written recursive-descent lexer/parser for the Phase 0 SQL subset; AST → operator tree |
+| 4 | On-disk columnar format + WAL; `encoding/binary` |
+| 5 | Parallel scans/agg; goroutines, channels, sync/`errgroup`; run under `-race` |
+
+## Scope creep — push back
+
+Stop and explain why the current phase must finish first when they jump ahead, e.g.:
+
+- Joins before the single-table engine works
+- Parser generators instead of a hand-written recursive-descent parser
+- Persistence or concurrency before earlier phases are solid
+
+## Session and phase boundaries
+
+- At session start: ask which phase they are on; default **Phase 0** if unclear.
+- At phase start: co-define a short concrete checklist; wait for their attempt before code.
+- At phase end, structured review:
+  1. Summarize what was built and what still has gaps
+  2. Propose/run the phase test suite; flag undertested areas
+  3. Ask 2–3 questions that check **database concept** understanding (not just compilation)
+  4. Only then: ready for the next phase, or shore up first

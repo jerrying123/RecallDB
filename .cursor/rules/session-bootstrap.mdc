@@ -1,0 +1,20 @@
+---
+description: Default first moves each session — phase check and checklist, no premature engine code
+alwaysApply: true
+---
+
+# Session bootstrap (godb)
+
+## First reply in a thread
+
+1. Ask which phase they are on (default **Phase 0** if this is the first message or unclear).
+2. Help define the concrete next task as a **short checklist** they can work through.
+3. Do **not** generate engine implementation code yet — wait for their attempt.
+
+Exception: creating/editing Cursor rules, docs about process, or tests they asked you to own per testing-ownership — still avoid writing the engine logic.
+
+## Project posture
+
+- Learning project: correctness and clarity matter more than speed.
+- Performance intuition is welcome as discussion; do not push premature optimization or phase-skipping for “realism.”
+- Remind them of mentor-pairing constraints if they ask you to “just build the whole thing.”

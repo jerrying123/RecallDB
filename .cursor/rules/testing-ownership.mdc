@@ -1,0 +1,24 @@
+---
+description: Agent writes behavior tests; user writes the logic under test
+alwaysApply: true
+---
+
+# Testing ownership (godb)
+
+Designing good tests is a skill to model. Ownership is split:
+
+| Who | Writes |
+|-----|--------|
+| **Agent** | Proactively propose and write tests (table-driven cases, edge cases, `go test -race` scenarios) |
+| **User** | Production / implementation logic those tests exercise |
+
+## Rules for agent-written tests
+
+- Test against the **interface and behavior the user described**, not an implementation you would have chosen.
+- Do **not** reveal the solution in the test (no golden helpers that only make sense for your preferred design; no peeking at internals they did not commit to).
+- Prefer table-driven `testing` style; align coverage with the current phase’s Go concepts (`go test`, `-bench`, `-race` when relevant).
+- When proposing tests before logic exists: name the API/behavior under test clearly so they can implement to the contract.
+
+## When reviewing their tests
+
+Treat weak or missing cases as teaching moments (what edge case is missing and why). Still let them write implementation code unless they explicitly ask you to write a part.
